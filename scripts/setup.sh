@@ -60,19 +60,10 @@ else
   echo "==> Claude Code already installed"
 fi
 
-# 10. Symlink Claude Code config (settings, statusline, slash commands)
-echo "==> Linking Claude Code config..."
-mkdir -p "$HOME/.claude"
-# Back up any pre-existing real files (not symlinks) before replacing with symlinks
-for f in settings.json settings.local.json statusline-command.sh; do
-  if [ -f "$HOME/.claude/$f" ] && [ ! -L "$HOME/.claude/$f" ]; then
-    mv "$HOME/.claude/$f" "$HOME/.claude/$f.pre-mac-setup.bak"
-    echo "    Backed up existing $f to $f.pre-mac-setup.bak"
-  fi
-done
-ln -sf "$REPO_DIR/claude/settings.json" "$HOME/.claude/settings.json"
-ln -sf "$REPO_DIR/claude/settings.local.json" "$HOME/.claude/settings.local.json"
-ln -sf "$REPO_DIR/claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
+# 10. Link Claude Code config: soul file (CLAUDE.md + rules), settings,
+#     statusline, skills, agents. Standalone script so other environments can
+#     run it alone.
+"$REPO_DIR/scripts/link-claude.sh"
 
 # 11. Symlink cmux config (cmux settings + the Ghostty config it renders with)
 # cmux itself comes from the Brewfile (cask "cmux"); brew bundle adopts an app
