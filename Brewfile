@@ -1,4 +1,4 @@
-cask "iterm2"
+cask "cmux"
 cask "font-meslo-lg-nerd-font"
 brew "gh"
 brew "tmux"

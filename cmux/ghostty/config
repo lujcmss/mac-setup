@@ -1,0 +1,19 @@
+# Ghostty config — cmux uses libghostty as its terminal engine and reads this file.
+# Mirrors the iTerm2 "Default" profile. Apply changes with: cmux reload-config
+
+# Font: same as iTerm2 (MesloLGS NF 13, the powerlevel10k font)
+font-family = MesloLGS NF
+font-size = 13
+
+# Colors: iTerm2 profile is Gruvbox Dark; the bundled Ghostty theme matches it exactly
+theme = Gruvbox Dark
+
+# iTerm2 "Use Bright Bold"
+bold-is-bright = true
+
+# Cursor: block, not blinking
+cursor-style = block
+cursor-style-blink = false
+
+# iTerm2 has transparency 0 and blur off (Ghostty default, stated explicitly)
+background-opacity = 1

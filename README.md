@@ -15,7 +15,8 @@ This single command installs Homebrew, generates an SSH key (pause to add to Git
 ### Terminal & Shell
 | Path | Contents |
 |------|----------|
-| `iterm2/com.googlecode.iterm2.plist` | iTerm2 preferences (gruvbox theme, profiles, keybindings) |
+| `cmux/cmux.json` | cmux file-managed settings (JSONC). Uncomment a key to pin it; commented keys fall back to the Settings window |
+| `cmux/ghostty/config` | Terminal look for cmux, read by libghostty from `~/.config/ghostty/config` (MesloLGS NF 13, Gruvbox Dark, block cursor) |
 | `zsh/.zshrc` | Oh My Zsh + Powerlevel10k config |
 | `zsh/.p10k.zsh` | Powerlevel10k theme settings |
 | `tmux/.tmux.conf` | tmux config (mouse support enabled) |
@@ -41,7 +42,7 @@ This single command installs Homebrew, generates an SSH key (pause to add to Git
 ### Package Management
 | Path | Contents |
 |------|----------|
-| `Brewfile` | Homebrew packages: iTerm2, MesloLGS Nerd Font, gh, tmux, node@22, python@3.11, go |
+| `Brewfile` | Homebrew packages: cmux, MesloLGS Nerd Font, gh, tmux, node@22, python@3.11, go |
 
 ### Setup Scripts
 | Path | Contents |
@@ -61,7 +62,7 @@ This single command installs Homebrew, generates an SSH key (pause to add to Git
 8. Symlink `.tmux.conf`
 9. Install Claude Code (`curl -fsSL https://claude.ai/install.sh | bash`; auto-upgrades on re-runs)
 10. Symlink Claude config: `settings.json`, `settings.local.json`, `statusline-command.sh`. Existing real files are backed up as `*.pre-mac-setup.bak` before the symlinks are created.
-11. Import iTerm2 preferences
+11. Symlink cmux config: `~/.config/cmux/cmux.json` and `~/.config/ghostty/config`. Existing real files are backed up as `*.pre-mac-setup.bak`. If cmux is already in `/Applications`, `brew bundle` adopts it instead of reinstalling.
 12. Verify GitHub CLI authentication
 
 ## Updating configs
@@ -73,8 +74,10 @@ cd ~/mac-setup
 git add -A && git commit -m "Update configs" && git push
 ```
 
-The one exception is the iTerm2 plist, which iTerm2 writes to `~/Library/Preferences/` directly (not via symlink). Sync it back manually when you've changed iTerm2 preferences:
+### cmux
+
+Changes made in the cmux Settings window (`⌘,`) are stored in macOS UserDefaults and are **not** tracked here. To make a setting portable, uncomment it in `cmux/cmux.json` — file-managed keys override the Settings window. Terminal font, theme and cursor live in `cmux/ghostty/config`. Apply edits to either file without restarting:
 
 ```bash
-plutil -convert xml1 -o ~/mac-setup/iterm2/com.googlecode.iterm2.plist ~/Library/Preferences/com.googlecode.iterm2.plist
+cmux reload-config
 ```

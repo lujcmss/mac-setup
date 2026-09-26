@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
-echo "==> Mac iTerm2 Setup"
+echo "==> Mac Setup"
 echo ""
 
 # 1. Ensure Homebrew is available
@@ -74,9 +74,20 @@ ln -sf "$REPO_DIR/claude/settings.json" "$HOME/.claude/settings.json"
 ln -sf "$REPO_DIR/claude/settings.local.json" "$HOME/.claude/settings.local.json"
 ln -sf "$REPO_DIR/claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
 
-# 11. Import iTerm2 preferences
-echo "==> Importing iTerm2 preferences..."
-cp "$REPO_DIR/iterm2/com.googlecode.iterm2.plist" "$HOME/Library/Preferences/com.googlecode.iterm2.plist"
+# 11. Symlink cmux config (cmux settings + the Ghostty config it renders with)
+# cmux itself comes from the Brewfile (cask "cmux"); brew bundle adopts an app
+# that is already in /Applications, so this is safe on a machine that has it.
+echo "==> Linking cmux config..."
+mkdir -p "$HOME/.config/cmux" "$HOME/.config/ghostty"
+for pair in "cmux/cmux.json:$HOME/.config/cmux/cmux.json" "cmux/ghostty/config:$HOME/.config/ghostty/config"; do
+  src="$REPO_DIR/${pair%%:*}"
+  dst="${pair##*:}"
+  if [ -f "$dst" ] && [ ! -L "$dst" ]; then
+    mv "$dst" "$dst.pre-mac-setup.bak"
+    echo "    Backed up existing $(basename "$dst") to $(basename "$dst").pre-mac-setup.bak"
+  fi
+  ln -sf "$src" "$dst"
+done
 
 # 12. Authenticate GitHub CLI if needed
 if ! gh auth status &>/dev/null; then
@@ -87,4 +98,4 @@ else
 fi
 
 echo ""
-echo "==> Setup complete! Restart iTerm2 for changes to take effect."
+echo "==> Setup complete! Open cmux (or run \`cmux reload-config\` if it is already running)."
