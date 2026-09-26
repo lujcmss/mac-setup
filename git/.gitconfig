@@ -1,2 +1,5 @@
 [user]
 	email = lujcmss@gmail.com
+	name = Trey Lu
+[pull]
+	rebase = true
