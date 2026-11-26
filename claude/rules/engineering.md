@@ -6,9 +6,10 @@ refer to. Read it before working there.
 
 ## Workflow
 - `README.md` is a project's single entrance; `CLAUDE.md` its conventions;
-  `TODO.md` its single backlog. Every deferred item and every review
-  finding not fixed in the same change goes into `TODO.md` with
-  `file:line`, why it is deferred, and the concrete next step. Delete the
+  `TODO.md` its single backlog. A bug that is found is fixed, not parked
+  there. What cannot be done in the same change goes into `TODO.md` with
+  `file:line`, why it is deferred, and the concrete next step, and the
+  backlog is then worked through without waiting to be asked. Delete the
   entry in the commit that resolves it.
 - Run the full test suite before every commit. Never skip or weaken a test
   to get green.

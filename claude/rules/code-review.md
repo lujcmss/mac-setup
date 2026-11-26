@@ -21,7 +21,8 @@
    path.
 
 Findings cite the rule they violate with `file:line`. "Looks weird" is not
-a finding. Unfixed findings go to the project's `TODO.md`.
+a finding. A finding that is a bug gets fixed. The project's `TODO.md`
+holds only what cannot be done yet, and it is worked through proactively.
 
 ## Change gating scales with risk
 - Cosmetic (logs, comments, docs) with passing tests: just do it.
@@ -37,5 +38,7 @@ a finding. Unfixed findings go to the project's `TODO.md`.
 ## Fresh-eyes review
 Use the `code-reviewer` subagent (read-only, no carryover context) after a
 major feature, monthly when nothing big shipped, and whenever a rules file
-gains a rule, to catch existing code that now violates it. It surfaces; the
-user decides what to fix.
+gains a rule, to catch existing code that now violates it. It only
+surfaces. The session that ran it then fixes the bugs it found without
+waiting to be asked, and brings the user only the findings that are a
+choice of design.
