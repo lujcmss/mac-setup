@@ -1,26 +1,13 @@
 #!/usr/bin/env bash
 # Link Claude Code config from this repo into the Claude config directory.
 # Standalone on purpose: a non-Mac environment (Linux box, cloud sandbox) can
-# clone the repo and run just this. setup.sh calls it as step 10.
+# clone the repo and run just this. setup.sh calls it as step 7.
+# --check reports each managed path's state and changes nothing.
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+source "$(dirname "$0")/lib/link.sh"
 CLAUDE_HOME="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-
-# link <path-in-repo> <destination>: back up a real file or directory at the
-# destination, then point it at the repo. -n keeps a re-run from creating a
-# link inside an existing directory link.
-link() {
-  local src="$REPO_DIR/$1" dst="$2"
-  if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    mv "$dst" "$dst.pre-MacSetup.bak"
-    echo "    Backed up existing $(basename "$dst") to $(basename "$dst").pre-MacSetup.bak"
-  fi
-  ln -sfn "$src" "$dst"
-}
-
-echo "==> Linking Claude Code config into $CLAUDE_HOME..."
-mkdir -p "$CLAUDE_HOME/skills" "$CLAUDE_HOME/agents"
+link_init "Claude Code config into $CLAUDE_HOME" "$@"
 
 # Soul file: user-level CLAUDE.md, which @-imports claude/rules/*.md
 link claude/CLAUDE.md "$CLAUDE_HOME/CLAUDE.md"
@@ -41,4 +28,4 @@ for agent in "$REPO_DIR"/claude/agents/*.md; do
   link "claude/agents/$(basename "$agent")" "$CLAUDE_HOME/agents/$(basename "$agent")"
 done
 
-echo "==> Claude Code config linked"
+link_done

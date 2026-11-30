@@ -17,13 +17,15 @@ fix for anything wrong. This skill changes nothing; fixes go through
    ```
 2. MacSetup drift and publish state
    ```bash
-   grep -ho '"\$HOME[^"]*"' ~/MacSetup/scripts/setup.sh ~/MacSetup/scripts/link-claude.sh \
-     | tr -d '"' | sed "s|\$HOME|$HOME|" | sort -u \
-     | while read -r p; do [ -L "$p" ] && echo "link  $p" || echo "PLAIN $p"; done
+   ~/MacSetup/scripts/link-dotfiles.sh --check
+   ~/MacSetup/scripts/link-claude.sh --check
    git -C ~/MacSetup status --short --branch
    git -C ~/MacSetup log --oneline origin/main..main
    ```
-   A `PLAIN` line is drift. Uncommitted or unpushed changes need `/sync-setup`.
+   Any line that is not `ok` is a problem. `PLAIN` is drift: a managed path
+   became a real file. `STALE` and `MISSING` are links that point elsewhere
+   or are gone, which re-running the script without `--check` repairs. Drift
+   and uncommitted or unpushed changes need `/sync-setup`.
 3. Homebrew (list only; never upgrade from here)
    ```bash
    brew outdated
