@@ -1,7 +1,7 @@
 # Soul file
 
 Single entry point for how Claude works with Trey Lu (GitHub `lujcmss`) in
-every session and every environment. It lives in `~/mac-setup/claude/` and is
+every session and every environment. It lives in `~/MacSetup/claude/` and is
 linked to `~/.claude/CLAUDE.md` by `scripts/link-claude.sh`, so each machine
 loads the same thing. Everything here is project-agnostic; a project's own
 `CLAUDE.md` adds its specifics on top.

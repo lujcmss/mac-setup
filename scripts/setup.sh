@@ -74,8 +74,8 @@ for pair in "cmux/cmux.json:$HOME/.config/cmux/cmux.json" "cmux/ghostty/config:$
   src="$REPO_DIR/${pair%%:*}"
   dst="${pair##*:}"
   if [ -f "$dst" ] && [ ! -L "$dst" ]; then
-    mv "$dst" "$dst.pre-mac-setup.bak"
-    echo "    Backed up existing $(basename "$dst") to $(basename "$dst").pre-mac-setup.bak"
+    mv "$dst" "$dst.pre-MacSetup.bak"
+    echo "    Backed up existing $(basename "$dst") to $(basename "$dst").pre-MacSetup.bak"
   fi
   ln -sf "$src" "$dst"
 done

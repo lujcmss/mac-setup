@@ -5,7 +5,7 @@ Personal Mac development environment — one command to set up a fresh machine w
 ## Quick start (fresh Mac)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/lujcmss/mac-setup/main/scripts/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/lujcmss/MacSetup/main/scripts/bootstrap.sh | bash
 ```
 
 This single command installs Homebrew, generates an SSH key (pause to add to GitHub), clones this repo, and runs `setup.sh`. The script is re-runnable — if it pauses for SSH key setup, add the key to [GitHub SSH settings](https://github.com/settings/keys) and run it again.
@@ -66,8 +66,8 @@ This single command installs Homebrew, generates an SSH key (pause to add to Git
 7. Symlink `.vimrc`
 8. Symlink `.tmux.conf`
 9. Install Claude Code (`curl -fsSL https://claude.ai/install.sh | bash`; auto-upgrades on re-runs)
-10. Run `scripts/link-claude.sh`: links `CLAUDE.md`, settings, statusline, every skill and every agent into `~/.claude`. Existing real files are backed up as `*.pre-mac-setup.bak` before the symlinks are created.
-11. Symlink cmux config: `~/.config/cmux/cmux.json` and `~/.config/ghostty/config`. Existing real files are backed up as `*.pre-mac-setup.bak`. If cmux is already in `/Applications`, `brew bundle` adopts it instead of reinstalling.
+10. Run `scripts/link-claude.sh`: links `CLAUDE.md`, settings, statusline, every skill and every agent into `~/.claude`. Existing real files are backed up as `*.pre-MacSetup.bak` before the symlinks are created.
+11. Symlink cmux config: `~/.config/cmux/cmux.json` and `~/.config/ghostty/config`. Existing real files are backed up as `*.pre-MacSetup.bak`. If cmux is already in `/Applications`, `brew bundle` adopts it instead of reinstalling.
 12. Verify GitHub CLI authentication
 
 ## Claude Code rules (the soul file)
@@ -77,7 +77,7 @@ This single command installs Homebrew, generates an SSH key (pause to add to Git
 - **Add a rule:** edit the matching `claude/rules/<category>.md`, commit, push.
 - **Add a category:** create `claude/rules/<name>.md` and add an `@rules/<name>.md` line to `claude/CLAUDE.md`.
 - **Add a procedure:** create `claude/skills/<name>/SKILL.md` and run `scripts/link-claude.sh` once to link it.
-- **Other environments:** clone the repo to `~/mac-setup` and run `scripts/link-claude.sh`. Nothing else in the bootstrap is required for the rules to load.
+- **Other environments:** clone the repo to `~/MacSetup` and run `scripts/link-claude.sh`. Nothing else in the bootstrap is required for the rules to load.
 - Cowork sessions in the desktop app skip a symlinked `~/.claude/CLAUDE.md`; every other Claude Code entry point (CLI, `claude -p`, IDE) follows the link.
 
 ## Updating configs
@@ -85,7 +85,7 @@ This single command installs Homebrew, generates an SSH key (pause to add to Git
 Most files in this repo are symlinked to their `$HOME` location, so edits made via your editor (or `/config` for Claude Code) flow directly into the repo. To publish changes:
 
 ```bash
-cd ~/mac-setup
+cd ~/MacSetup
 git add -A && git commit -m "Update configs" && git push
 ```
 

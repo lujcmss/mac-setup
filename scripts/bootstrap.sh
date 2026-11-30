@@ -54,14 +54,14 @@ else
 fi
 
 # 5. Clone the repo if missing
-if [ ! -d "$HOME/mac-setup" ]; then
+if [ ! -d "$HOME/MacSetup" ]; then
   echo "==> Cloning config repo..."
-  git clone git@github.com:lujcmss/mac-setup.git "$HOME/mac-setup"
+  git clone git@github.com:lujcmss/MacSetup.git "$HOME/MacSetup"
 else
   echo "==> Config repo already cloned, pulling latest..."
-  cd "$HOME/mac-setup" && git pull
+  cd "$HOME/MacSetup" && git pull
 fi
 
 # 6. Hand off to setup script
 echo ""
-exec "$HOME/mac-setup/scripts/setup.sh"
+exec "$HOME/MacSetup/scripts/setup.sh"

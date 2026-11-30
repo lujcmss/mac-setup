@@ -13,8 +13,8 @@ CLAUDE_HOME="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 link() {
   local src="$REPO_DIR/$1" dst="$2"
   if [ -e "$dst" ] && [ ! -L "$dst" ]; then
-    mv "$dst" "$dst.pre-mac-setup.bak"
-    echo "    Backed up existing $(basename "$dst") to $(basename "$dst").pre-mac-setup.bak"
+    mv "$dst" "$dst.pre-MacSetup.bak"
+    echo "    Backed up existing $(basename "$dst") to $(basename "$dst").pre-MacSetup.bak"
   fi
   ln -sfn "$src" "$dst"
 }

@@ -1,7 +1,7 @@
 # Managing the Mac
 
 ## Dotfiles and config
-- `~/mac-setup` is the source of truth for dotfiles, Claude Code config and
+- `~/MacSetup` is the source of truth for dotfiles, Claude Code config and
   the Brewfile. Managed paths are symlinks into it: edit the live path (it
   lands in the repo), then commit and push.
 - A managed path that has become a plain file has drifted. Copy the newer
