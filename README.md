@@ -30,7 +30,6 @@ This single command installs Homebrew, generates an SSH key (pause to add to Git
 | Path | Contents |
 |------|----------|
 | `git/.gitconfig` | Git user identity and aliases |
-| `ssh/` | SSH config templates (key generation handled by bootstrap) |
 
 ### Claude Code
 | Path | Contents |
