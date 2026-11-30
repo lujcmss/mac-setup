@@ -9,7 +9,8 @@
   `/mac-status` detects it.
 - Terminal is cmux (libghostty). Look: `~/.config/ghostty/config`; app
   settings: `~/.config/cmux/cmux.json`. Apply with `cmux reload-config`.
-- New projects live directly under `~/` in kebab-case. Never under
+- New projects live directly under `~/`, named in kebab-case or
+  PascalCase (`my-tool`, `BettingGomoku`). Never under
   `~/Documents` (iCloud-synced; can leak secrets) or inside an app's state
   directory.
 
