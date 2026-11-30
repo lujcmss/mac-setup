@@ -16,7 +16,9 @@
       "Bash(du:*)",
       "Bash(which openclaw:*)",
       "Bash(npm list:*)",
-      "Bash(openclaw:*)"
+      "Bash(openclaw:*)",
+      "Skill(claude-api)",
+      "WebSearch"
     ]
   }
 }
